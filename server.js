@@ -20,6 +20,11 @@ const deepgram = createDeepgramClient(process.env.DEEPGRAM_API_KEY);
 // 📁 Configure multer for file uploads
 const upload = multer({ dest: "uploads/" });
 
+// 🧠 Root test route to confirm backend is live
+app.get("/", (req, res) => {
+  res.send("✅ Backend is live!");
+});
+
 // 🎧 POST - Upload audio, transcribe using Deepgram, and save to Supabase
 app.post("/api/transcribe", upload.single("audio"), async (req, res) => {
   try {
